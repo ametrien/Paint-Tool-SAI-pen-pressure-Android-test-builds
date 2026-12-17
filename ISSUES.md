@@ -5,19 +5,19 @@ As of 2026-12-17. The open issues on the [main page](https://github.com/ametrien
 | Issue | Test build | What it does for this issue | Waiting for |
 |---|---|---|---|
 | [#13](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/13) Huawei MatePad 12 X: a grey dot at the start of each stroke | None needed, it's in [0.7.1](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.1) | Possible fix: *Pen pressure → More → Stroke start wait*. Off unless you raise it | The lowest value where the dot is gone, or that even 80 ms doesn't help |
-| [#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14) Nothing clicks in SAI after updating to One UI 9 (Galaxy Tab S11) | [0.7.2-pretest2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest2) or [0.7.2-pretest3](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest3) | Possible fixes for both likely causes: makes SAI the active window after it starts, and brings a question SAI hid behind its window to the front. *Report a problem* shows which it was | Whether SAI reacts now, or the report text |
+| [#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14) Nothing clicks in SAI after updating to One UI 9 (Galaxy Tab S11) | [0.7.2-pretest4](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest4) (or pretest2, pretest3) | Possible fixes for both likely causes: makes SAI the active window after it starts, and brings a question SAI hid behind its window to the front. *Report a problem* shows which it was | Whether SAI reacts now, or the report text |
 | [#15](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/15) Two-finger zoom, pan and turn lag on some tablets | None | Only logging, in [0.7.1](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.1): *Report a problem* shows how the last gestures went | A fix to be built |
-| [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18) 0.7.1: SAI 2 no longer reacts to taps | [0.7.2-pretest2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest2) or [0.7.2-pretest3](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest3) | Possible fixes: the same as for #14 | Whether SAI reacts now, or the report text |
-| [#19](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/19) Wacom Movink Pad: SAI is laggy after adding a licence, until you switch apps and back | [0.7.2-pretest](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest) or [0.7.2-pretest2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest2) | Only logging: the speed log notes each switch away from the app and back. No fix yet | A speed log from a session that lagged and got better after a switch |
+| [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18) 0.7.1: SAI 2 no longer reacts to taps | [0.7.2-pretest4](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest4) (or pretest2, pretest3) | Possible fixes: the same as for #14 | Whether SAI reacts now, or the report text |
+| [#19](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/19) Wacom Movink Pad: SAI is laggy after adding a licence, until you switch apps and back | [0.7.2-pretest4](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest4) | Logging that now works (how long you were away, the app's CPU group and timer, SAI's pen counts), plus steps that tell the possible causes apart. No fix yet | Which step cured the lag, and the speed log + *Report a problem → Copy* of that session (steps in [PRETEST-0.7.2-4.md](PRETEST-0.7.2-4.md))
 
-What 0.7.2-pretest changes, and why: [PRETEST-0.7.2.md](PRETEST-0.7.2.md). What 0.7.2-pretest2 adds: [PRETEST-0.7.2-2.md](PRETEST-0.7.2-2.md). What 0.7.2-pretest3 adds: [PRETEST-0.7.2-3.md](PRETEST-0.7.2-3.md).
+What 0.7.2-pretest changes, and why: [PRETEST-0.7.2.md](PRETEST-0.7.2.md). What 0.7.2-pretest2 adds: [PRETEST-0.7.2-2.md](PRETEST-0.7.2-2.md). What 0.7.2-pretest3 adds: [PRETEST-0.7.2-3.md](PRETEST-0.7.2-3.md). What 0.7.2-pretest4 adds: [PRETEST-0.7.2-4.md](PRETEST-0.7.2-4.md).
 
 **For any pen, tablet, keyboard or controller that doesn't work:** 0.7.2-pretest3 has *More → Test a device*. Go through its steps and send the *Copy report* text.
 
 ## Not built yet
 
 - **#15:** none of the ideas in the issue: panning with Space + drag, a 1200-line choice for *Screen sharpness*, faster processor cores while two fingers move the canvas.
-- **#19:** a fix. It depends on what the speed log shows.
+- **#19:** a fix. It depends on what testers of 0.7.2-pretest4 send.
 
 ## How they connect
 
@@ -26,7 +26,8 @@ What 0.7.2-pretest changes, and why: [PRETEST-0.7.2.md](PRETEST-0.7.2.md). What 
   - SAI asks a question at start (for example "Aborted Works" after it was swiped away) that opens hidden behind its window, and SAI waits for the answer. Seen on the author's tablet on 2026-12-11.
 
   **Until it's fixed:** after SAI opens, press **Tab** a few times on the on-screen keys, then tap the canvas. If that doesn't help, try *Bring SAI back to the whole screen*: in 0.7.2-pretest2 it also brings out a hidden question.
-- **#19** also starts after adding a licence, so it may be related. 0.7.2-pretest logs it.
+- **#19** also starts after adding a licence, so it may be the same cause. 0.7.2-pretest4 has the steps that tell it apart.
+- **SAI that stopped reacting after an app switch** (the cursor moves, nothing clicks until the next switch) can also be a bug fixed in 0.7.2-pretest4: coming back to Pen could leave SAI paused.
 - **#13:** *Test a device* in 0.7.2-pretest3 would also show whether this tablet's pen hovers.
 
 ## Solved
