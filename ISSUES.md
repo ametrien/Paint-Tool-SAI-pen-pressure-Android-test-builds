@@ -1,13 +1,12 @@
 # Which test build is for which issue
 
-As of 2026-12-14. The open issues on the [main page](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues), and whether there is a test build for each one.
+As of 2026-12-17. The open issues on the [main page](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues), and whether there is a test build for each one.
 
 | Issue | Test build | What it does for this issue | Waiting for |
 |---|---|---|---|
 | [#13](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/13) Huawei MatePad 12 X: a grey dot at the start of each stroke | None needed, it's in [0.7.1](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.1) | Possible fix: *Pen pressure → More → Stroke start wait*. Off unless you raise it | The lowest value where the dot is gone, or that even 80 ms doesn't help |
 | [#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14) Nothing clicks in SAI after updating to One UI 9 (Galaxy Tab S11) | [0.7.2-pretest2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest2) or [0.7.2-pretest3](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest3) | Possible fixes for both likely causes: makes SAI the active window after it starts, and brings a question SAI hid behind its window to the front. *Report a problem* shows which it was | Whether SAI reacts now, or the report text |
 | [#15](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/15) Two-finger zoom, pan and turn lag on some tablets | None | Only logging, in [0.7.1](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.1): *Report a problem* shows how the last gestures went | A fix to be built |
-| [#17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) XP-Pen Magic Drawing Pad: the pen does nothing in SAI | [0.7.2-pretest3](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest3) | *More → Test a device* shows how Android reports this tablet's pen: as a pen, a finger or a mouse, and with or without pressure | The *Test a device* report |
 | [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18) 0.7.1: SAI 2 no longer reacts to taps | [0.7.2-pretest2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest2) or [0.7.2-pretest3](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest3) | Possible fixes: the same as for #14 | Whether SAI reacts now, or the report text |
 | [#19](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/19) Wacom Movink Pad: SAI is laggy after adding a licence, until you switch apps and back | [0.7.2-pretest](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest) or [0.7.2-pretest2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest2) | Only logging: the speed log notes each switch away from the app and back. No fix yet | A speed log from a session that lagged and got better after a switch |
 
@@ -28,8 +27,15 @@ What 0.7.2-pretest changes, and why: [PRETEST-0.7.2.md](PRETEST-0.7.2.md). What 
 
   **Until it's fixed:** after SAI opens, press **Tab** a few times on the on-screen keys, then tap the canvas. If that doesn't help, try *Bring SAI back to the whole screen*: in 0.7.2-pretest2 it also brings out a hidden question.
 - **#19** also starts after adding a licence, so it may be related. 0.7.2-pretest logs it.
-- **#17** doesn't have the cause of #16: the fix for #16 (in 0.7.1-pretest2 and 0.7.1) changed nothing on this tablet.
-- **#13 and #17:** *Test a device* in 0.7.2-pretest3 would also show whether the #13 tablet's pen hovers.
+- **#13:** *Test a device* in 0.7.2-pretest3 would also show whether this tablet's pen hovers.
+
+## Solved
+
+- **[#17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) XP-Pen Magic Drawing Pad: the pen does nothing in SAI.** Solved on 2026-12-17, no test build needed. The *Test a device* report from 0.7.2-pretest3 showed why: Android sends this tablet's pen to apps as a pen **and a mouse**, the way it sends a pen tablet plugged in by USB, and Winlator's setting *Capture pointer on external mouse* then takes the pen away from SAI. With the setting unticked, the pen draws in SAI with pressure (confirmed by a user with this tablet).
+
+  **To fix it now:** close SAI (*File > Exit*), then on Pen's screen tap *More → Winlator settings*, tap *☰ → Settings*, untick *Capture pointer on external mouse* and tap the blue *✓* at the bottom right to save. Close Pen completely (swipe it away from recent apps) and open it again.
+
+  **Coming in the next version:** Pen checks this by itself. If the tablet has a pen like this and the setting is on, *Start SAI* first asks for one touch with the pen (or *I only use my fingers*) and then offers *Fix it and start*. If the pen still gets taken while drawing, a card over SAI offers *Fix it*, *Show me how* or *Not now*. *Test a device* now says when the setting takes the pen.
 
 ## Older test builds
 
