@@ -1,9 +1,9 @@
 # Which test build is for which issue
 
-As of 2026-12-21. The open issues on the [main page](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues), and whether there is a test build for each one.
+As of 2026-12-21 (0.7.3-pretest). The open issues on the [main page](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues), and whether there is a test build for each one.
 
 > [!IMPORTANT]
-> **[Pen 0.7.2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.2) is out, and every test build here is older.** Android doesn't install an older version over a newer one, so none of them can go over 0.7.2. Please don't uninstall Pen to try one: that deletes the licence and drawings saved on C:.
+> **[Pen 0.7.2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.2) is out.** Only [0.7.3-pretest](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.3-pretest) is newer and installs over it. Every older test build can't go over 0.7.2: Android doesn't install an older version over a newer one. Please don't uninstall Pen to try one: that deletes the licence and drawings saved on C:.
 
 | Issue | What to use | What it does for this issue | Waiting for |
 |---|---|---|---|
@@ -11,9 +11,9 @@ As of 2026-12-21. The open issues on the [main page](https://github.com/ametrien
 | [#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14) Nothing clicks in SAI after updating to One UI 9 (Galaxy Tab S11) | [0.7.2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.2) | Both possible fixes from 0.7.2-pretest2: makes SAI the active window after it starts, and brings a question SAI hid behind its window to the front. *Report a problem* shows which it was | Whether SAI reacts now, or the report text |
 | [#15](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/15) Two-finger zoom, pan and turn lag on some tablets | None | Only logging, since [0.7.1](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.1): *Report a problem* shows how the last gestures went | A fix to be built |
 | [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18) 0.7.1: SAI 2 no longer reacts to taps | [0.7.2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.2) | The same as for #14 | Whether SAI reacts now, or the report text |
-| [#19](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/19) Wacom Movink Pad: SAI is laggy after adding a licence, until you switch apps and back | [0.7.2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.2) | Makes SAI the active window after it starts, which may already help. Not in 0.7.2 yet: the logging from 0.7.2-pretest4 that works (how long you were away, the app's CPU group and timer, SAI's pen counts) | Whether SAI still lags on 0.7.2, and *Report a problem → Copy* from that session |
+| [#19](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/19) Wacom Movink Pad: SAI is laggy after adding a licence, until you switch apps and back | [0.7.3-pretest](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.3-pretest) | 0.7.2 makes SAI the active window after it starts, which may already help. 0.7.3-pretest adds the logging that works (how long you were away, the app's CPU group and timer, SAI's pen counts) and steps that tell the possible causes apart. No fix yet | Which step cured the lag, and the speed log + *Help → Report a problem → Copy* of that session (steps in [PRETEST-0.7.3.md](PRETEST-0.7.3.md)) |
 
-What each test build changed, and why: [PRETEST-0.7.2.md](PRETEST-0.7.2.md), [PRETEST-0.7.2-2.md](PRETEST-0.7.2-2.md), [PRETEST-0.7.2-3.md](PRETEST-0.7.2-3.md), [PRETEST-0.7.2-4.md](PRETEST-0.7.2-4.md).
+What each test build changed, and why: [PRETEST-0.7.3.md](PRETEST-0.7.3.md), [PRETEST-0.7.2.md](PRETEST-0.7.2.md), [PRETEST-0.7.2-2.md](PRETEST-0.7.2-2.md), [PRETEST-0.7.2-3.md](PRETEST-0.7.2-3.md), [PRETEST-0.7.2-4.md](PRETEST-0.7.2-4.md).
 
 **For any pen, tablet, keyboard or controller that doesn't work:** in 0.7.2, tap *Help → Report a problem* and pick *My pen, keyboard or controller doesn't work right in SAI*. It makes a short check first; send the report it gives you.
 
@@ -21,7 +21,7 @@ What each test build changed, and why: [PRETEST-0.7.2.md](PRETEST-0.7.2.md), [PR
 
 - **#12:** the cause isn't known yet. Ideas and tests are in the issue.
 - **#15:** none of the ideas in the issue is in a release or a test build yet: panning with Space + drag, a 1200-line choice for *Screen sharpness*, faster processor cores while two fingers move the canvas.
-- **#19:** a fix. It depends on what people with 0.7.2 send. The two changes in 0.7.2-pretest4 (the logging that works, and SAI no longer staying paused after an app switch) aren't in 0.7.2 yet.
+- **#19:** a fix. It depends on what testers of 0.7.3-pretest send.
 
 ## How they connect
 
@@ -30,8 +30,8 @@ What each test build changed, and why: [PRETEST-0.7.2.md](PRETEST-0.7.2.md), [PR
   - SAI asks a question at start (for example "Aborted Works" after it was swiped away) that opens hidden behind its window, and SAI waits for the answer. Seen on the author's tablet on 2026-12-11.
 
   **If it still happens on 0.7.2:** after SAI opens, press **Tab** a few times on the on-screen keys, then tap the canvas. If that doesn't help, hold four fingers, open the *Windows* tab and tap *Gather SAI's windows*.
-- **#19** also starts after adding a licence, so it may be the same cause, which 0.7.2 deals with. The steps in [PRETEST-0.7.2-4.md](PRETEST-0.7.2-4.md) still tell the possible causes apart on 0.7.2.
-- **SAI that stopped reacting after an app switch** (the cursor moves, nothing clicks until the next switch) can be a bug that 0.7.2-pretest4 fixed but 0.7.2 doesn't have yet: coming back to Pen could leave SAI paused. Until the fix is in a release, switch to another app and back once more.
+- **#19** also starts after adding a licence, so it may be the same cause, which 0.7.2 deals with. 0.7.3-pretest has the steps that tell it apart.
+- **SAI that stopped reacting after an app switch** (the cursor moves, nothing clicks until the next switch) can be a bug fixed in [0.7.3-pretest](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.3-pretest) but not yet in a release: coming back to Pen could leave SAI paused. On 0.7.2, switch to another app and back once more.
 
 ## Solved
 
@@ -46,6 +46,6 @@ What each test build changed, and why: [PRETEST-0.7.2.md](PRETEST-0.7.2.md), [PR
 
 [0.7.1-pretest](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.1-pretest), [0.7.1-pretest2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.1-pretest2) and [0.7.1-pretest3](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.1-pretest3): everything in them is in [0.7.1](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.1).
 
-[0.7.2-pretest](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest), [0.7.2-pretest2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest2) and [0.7.2-pretest3](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest3): everything in them is in [0.7.2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.2). [0.7.2-pretest4](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest4): its two changes aren't in 0.7.2 yet, but it's older than 0.7.2 and can't be installed over it.
+[0.7.2-pretest](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest), [0.7.2-pretest2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest2) and [0.7.2-pretest3](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest3): everything in them is in [0.7.2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.2). [0.7.2-pretest4](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.2-pretest4): its two changes are in 0.7.3-pretest, which installs over 0.7.2.
 
-There's no need to install any of them now. To install a test build: see the [README](README.md). Install it over Pen; don't uninstall first.
+There's no need to install any of these older ones now. To install a test build: see the [README](README.md). Install it over Pen; don't uninstall first.
