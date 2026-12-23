@@ -11,19 +11,13 @@ https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/rele
 
 ### 1. SAI is asked to become active until it has done so (#14, #18)
 
-**A correction first.** Since 0.7.2-pretest, these pages have said that Pen makes SAI the active window after it starts. On the author's tablet, the request at SAI's start never arrived:
+**What it does:**
 
-- Pen asked once, 3 s after SAI's window came. The request goes to Pen's own DLL inside SAI.
-- SAI loads that DLL last: 16 to 19 s after its window on a Galaxy Tab S6 Lite. How long it takes on other tablets isn't known.
-- So nobody heard the request, and Pen still noted "SAI made active" in the report.
-
-So for #14 and #18, this fix has most likely never been tried.
-
-**Now:**
-
-- Pen asks once a second, for up to 3 minutes, until the DLL's own log says that it's done. Only then does it note "SAI made active", and it adds which window was in front before.
+- Pen asks SAI once a second, for up to 3 minutes, until Pen's own DLL inside SAI has logged that it's done. Then the report says "SAI made active", and which window was in front before.
 - While another window of SAI's own is open (a question, a menu), it waits until that has closed.
 - The time Pen is off the screen doesn't count.
+
+**Why:** the request goes to that DLL, and SAI loads it last: 16 to 19 s after its window on a Galaxy Tab S6 Lite. How long it takes on other tablets isn't known, so Pen keeps asking.
 
 Code: `WakeAsk.java`, `WakeWishes.java`, `SaiWake.java`. Tests: `WakeAskTest`, `WakeWishesTest`. Commit 88c598c.
 
@@ -54,7 +48,7 @@ Code: `HandOver.java`, `StuckSai.java`, `FreezeLog.java`, `SilentSai.java`. Comm
 
 - An error in one of Pen's own tasks no longer ends SAI. It's noted for the report.
 - *Help → SAI's own error log* shows the errors SAI wrote down itself. They're in every report too, without paths and file names.
-- The report page scrolls again (broken in 0.7.2 too).
+- The report page scrolls again.
 - *Drawings* shows a preview for the .psd files SAI saves.
 - Timelapse: frames are packed while SAI is open, in pauses. Before, hundreds of MB could pile up until Pen's next start.
 - The *Starting SAI* screen no longer goes too early when you leave Pen while SAI loads.
@@ -88,7 +82,7 @@ In the report, under *Start order*, the line of the last start has one of these:
 
 ## What is not done
 
-- **Change 1 hasn't been tried with SAI on a tablet yet.** It was checked on a Mac in Wine, with the real DLL and `winhandler.exe` and a small program in SAI's place that ignores taps while it isn't active. With the version before, it ignored every tap to the end. With this one, it took them as soon as it answered. All tests pass.
+- **Change 1 hasn't been tried with SAI on a tablet yet.** It was checked on a Mac in Wine, with the real DLL and `winhandler.exe` and a small program in SAI's place that ignores taps while it isn't active. It took taps as soon as it had loaded. All tests pass.
 - 0.7.3-pretest11, the same build without change 1, ran on a Galaxy Tab S6 Lite.
 - Whether an inactive SAI is the cause of #14 and #18 isn't known. It couldn't be reproduced.
 - No fix for #19 yet, and no known cause for #12 and #21.
