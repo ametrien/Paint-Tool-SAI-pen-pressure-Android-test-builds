@@ -4,7 +4,7 @@
 
 For the normal app, use the main page: https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android
 
-**The newest one is [0.7.9-pretest1](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.9-pretest1):** rotating the canvas with two fingers starts more easily ([what changed](PRETEST-0.7.9-1.md)). All the others are older than [Pen 0.7.8](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.8), so they don't install over it.
+**The newest one is [0.7.9-pretest2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.9-pretest2):** two fingers can go between zoom, move and rotate without lifting, and the canvas rotates as far as your fingers do ([what changed](PRETEST-0.7.9-2.md)). It installs over [0.7.9-pretest1](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.9-pretest1) too. All the others are older than [Pen 0.7.8](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.8), so they don't install over it.
 
 Which test build was for which open issue: [ISSUES.md](ISSUES.md) (as of 2026-12-24).
 
