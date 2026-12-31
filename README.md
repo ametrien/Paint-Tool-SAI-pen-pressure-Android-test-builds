@@ -4,7 +4,9 @@
 
 For the normal app, use the main page: https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android
 
-Which test build is for which open issue: [ISSUES.md](ISSUES.md).
+**The newest one is [0.7.9-pretest1](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.9-pretest1):** rotating the canvas with two fingers starts more easily ([what changed](PRETEST-0.7.9-1.md)). All the others are older than [Pen 0.7.8](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.8), so they don't install over it.
+
+Which test build was for which open issue: [ISSUES.md](ISSUES.md) (as of 2026-12-24).
 
 - A test build installs over Pen like an update and keeps your drawings and settings, as long as it is newer than the Pen you have. Close SAI first (File > Exit).
 - Don't uninstall Pen to install a test build: that deletes its data.

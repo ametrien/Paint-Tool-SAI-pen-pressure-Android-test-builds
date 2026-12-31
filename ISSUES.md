@@ -3,7 +3,7 @@
 As of 2026-12-24 (0.7.3-pretest18). The open issues on the [main page](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues), and whether there is a test build for each one.
 
 > [!IMPORTANT]
-> **[Pen 0.7.2](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.2) is out.** [0.7.3-pretest18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android-test-builds/releases/tag/v0.7.3-pretest18) is newer and installs over it, and over 0.7.3-pretest, 0.7.3-pretest12, 0.7.3-pretest14 and 0.7.3-pretest15. Every test build older than 0.7.2 can't go over 0.7.2: Android doesn't install an older version over a newer one. For the same reason, there's no way back from 0.7.3-pretest18 to 0.7.2 without uninstalling. Please don't uninstall Pen to try one: that deletes the licence and drawings saved on C:.
+> **This list is out of date.** [Pen 0.7.8](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/tag/v0.7.8) is out, and it is newer than every test build named here, so none of them installs over it. For these issues, use the [newest release](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest).
 
 | Issue | What to use | What it does for this issue | Waiting for |
 |---|---|---|---|
